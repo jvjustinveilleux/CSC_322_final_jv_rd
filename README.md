@@ -1,0 +1,46 @@
+Welcome to our project README for the Million Song Dataset. We will go over each cell, the components within them, and what they were used for
+
+The first and second cells (the second one is one line long) are the sections in order to convert the downloaded data into a csv file for easier access on our end. I’m sure we could have learned how to navigate the stash of folders, but we thought this was way easier. Running this cell does the following:
+
+- Establishes the directory where the original dataset sits
+- Takes that and recursively searches through it for H5 files, which are associated with    the song metadata
+- Then, a for loop is used in order to group the data into metadata and analysis
+- These are then used in order to create the csv columns, by locating the associated data in the subset and assign it to a column.
+    - For instance: "time_signature": analysis["time_signature"] grabs each and every time signature of a song and adds it to that column
+- Once the above is complete, it is added to a dataframe variable called df.
+- Lastly, a csv file is created with that one line in the second cell
+
+You should not have to run this more than once, as we only needed to initially in order to get everything working
+
+The third cell reestablishes df as the csv itself, calling this process complete.
+
+
+------Experiment 1------
+
+This cell, along with the next one for plotting, are associated with the knn major/minor song key predictor. The first cell contains/does the following:
+
+- establishes the feature columns for the inputs. These 5 columns are used in X
+- The mode (major and minor) are used in Y
+- From here they are split in the standard 80/20 train/test split, and straified on Y.
+- the next chunk is an sklearn dummy classifier, which is used in order to establish a baseline accuracy, which turned out to be 0.500
+- The netx large chunk is the actual testing. We test with euclidean and manhattan distance just like in class, and we use multiple values of k to see what happens as it grows.
+    - we use k = [1, 3, 5, 11, 21, 35, 51, 75, 101]
+- The loop does a standard knn model test, where the output is our accuracy score as well as our ROC-AUC score
+- The output of the cell itself is the baseline accuracy, as well as the results in a 4 column printing scheme
+    - k
+    - distance metric
+    - accuracy
+    - ROC-AUC
+
+The next cell is purely for plotting. 
+
+- Plot 1 is really two plots, one of which is the relationship between balanced accuracy and the number of neighbors. The other is the Area under curve vs the number of neighbors. You can see that there is a slight overfitting issue where k is a really low number, and that there is dipping/smoothing respectively when k gets to a higher number. The sweet spot is right in the middle, when k is ~50 - ~70. Euclidean distance is represented in blue, while manhattan is represnted in orange.
+
+- Plot 2 represents the distribution between major and minor tracks, specifically among keys such as A,B,C,etc. Major keys are represented in the orange bars, while minor keys are represented in the blue bars. You can see spikes from both modes on specific keys, such as C and G spiking majorly, and E and B spiking minorly. 
+
+
+------Experiment 2------
+
+
+
+

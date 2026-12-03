@@ -41,6 +41,34 @@ The next cell is purely for plotting.
 
 ------Experiment 2------
 
+The cells under this tab are meant for the kmeans clustering experiment.
+The first cell does the following:
 
+-Selects the feature columns
+-Scales the features using a standard scaler
+-Selects the number of clusters
+-Fits the data to the model
+-Clusters the data
+-returns the means of each feature in the cluster, as well as how many songs are in each cluster
+-The output of the cell should be a table of each cluster, the amount of songs in the cluster, and the means for tempo, duration, and loudness. The clusters are represented by numbers 0 through 4. 
+
+
+The next cell consists of two plots
+
+Plot 1: The plot for the means described in the table. Each cluster should have three bars each, describing the average tempo, loudness, and duration. Tempo is blue, loudness is orange, and duration is green. the closer the bars are to zero, the closer they are to the average. Bars that appear below the 0 line are below average, and above the 0 line are above average. 
+
+Plot 2: The clustering graph for the k-means. There should be 5 clusters. This is the graph after being compressed by PCA. You can see each cluster and its centroid with its corresponding colors. The clusters are represented by numbers 0 through 4. 
+
+------Extra Experiment------
+
+The extra experiment is a random forest to see how it would predict the mode (major/minor) based off of other features. This experiment went unused in the presentation. The cell does the following:
+
+-Selects the features columns
+-Performs a standard 80/20 train test split on the data
+-Uses a dummy to create a baseline accuracy for comparison
+-Fits the data to a random forest classifier and makes a prediction
+-prints the accuracy and a small confusion matrix
+
+due to the experiment going unused, there isn't an extensive graph or confusion matrix created for it. 
 
 

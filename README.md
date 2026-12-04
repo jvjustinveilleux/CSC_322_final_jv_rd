@@ -1,4 +1,6 @@
-Welcome to our project README for the Million Song Dataset. We will go over each cell, the components within them, and what they were used for
+Welcome to our project README for the Million Song Dataset. We will go over each cell, the components within them, and what they were used for. This is in reference to 'final-3-2.ipynb' as the original file (final.ipynb) got corrupted or something like that and can no longer be opened. Thank goodness for backups.
+
+Please open final-3-2.ipynb
 
 The first and second cells (the second one is one line long) are the sections in order to convert the downloaded data into a csv file for easier access on our end. I’m sure we could have learned how to navigate the stash of folders, but we thought this was way easier. Running this cell does the following:
 
